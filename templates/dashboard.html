@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block title %}Overview · EcoSphere{% endblock %}
+{% block content %}
+<div class="welcome-row"><div><div class="eyebrow">YOUR COMMUNITY, YOUR IMPACT</div><h1>Good morning, {{ user.name.split()[0] }} <span>✳</span></h1><p class="muted">Every small action makes our ecosystem stronger.</p></div><a class="btn primary" href="{{ url_for('report') }}">＋ Report a resource</a></div>
+<div class="hero-card"><div><span class="hero-tag">THE CIRCULAR COMMUNITY</span><h2>Give resources a<br><em>second life.</em></h2><p>Share what you don't need. Find what you do. Keep valuable resources in use.</p><a class="hero-link" href="{{ url_for('exchange') }}">Explore resource exchange <b>→</b></a></div><div class="hero-art"><div class="leaf leaf-a">✦</div><div class="planet">🌱</div><div class="orbit-dot"></div></div></div>
+<div class="section-heading"><div><div class="eyebrow">COMMUNITY SNAPSHOT</div><h2>Impact at a glance</h2></div><span class="live-label"><i></i> LIVE DATA</span></div>
+<div class="stats-grid">
+ <div class="stat-card"><div class="stat-icon green">♻</div><div class="stat-label">Resource reports</div><div class="stat-value">{{ stats.reports }}</div><div class="stat-note">Submitted by community</div></div>
+ <div class="stat-card"><div class="stat-icon blue">↗</div><div class="stat-label">Resources reported</div><div class="stat-value">{{ "%.1f"|format(stats.recycled) }} <small>kg</small></div><div class="stat-note">Total non-food quantity</div></div>
+ <div class="stat-card"><div class="stat-icon yellow">⇄</div><div class="stat-label">Completed exchanges</div><div class="stat-value">{{ stats.exchanges }}</div><div class="stat-note">Items given a second life</div></div>
+ <div class="stat-card"><div class="stat-icon pink">♡</div><div class="stat-label">Food available</div><div class="stat-value">{{ stats.food }}</div><div class="stat-note">Rescue opportunities</div></div>
+</div>
+<div class="two-col">
+ <div class="panel"><div class="panel-head"><div><div class="eyebrow">TAKE PART</div><h3>Make an impact today</h3></div></div><div class="action-list">
+  <a href="{{ url_for('report') }}"><span class="action-icon">♻</span><span><b>Report a resource</b><small>Log recyclable material or waste</small></span><strong>→</strong></a>
+  <a href="{{ url_for('pickup') }}"><span class="action-icon">⌁</span><span><b>Schedule a pickup</b><small>Arrange collection of your report</small></span><strong>→</strong></a>
+  <a href="{{ url_for('exchange') }}"><span class="action-icon">⇄</span><span><b>Share or rescue</b><small>Exchange items and surplus food</small></span><strong>→</strong></a>
+ </div></div>
+ <div class="panel"><div class="panel-head"><div><div class="eyebrow">YOUR CONTRIBUTION</div><h3>Green activity</h3></div><span class="badge-green">✦ {{ user.points }} points</span></div>
+ {% if activity %}<div class="activity-list">{% for a in activity %}<div class="activity-item"><span class="activity-dot"></span><div><b>{{ a.message }}</b><small>{{ a.created_at }}</small></div><strong>+{{ a.points }}</strong></div>{% endfor %}</div>{% else %}<p class="muted">Your activities will appear here.</p>{% endif %}
+ <a class="text-link" href="{{ url_for('leaderboard') }}">View community leaderboard →</a></div>
+</div>
+<div class="section-heading"><div><div class="eyebrow">CIRCULAR ECONOMY</div><h2>Available in your community</h2></div><a class="text-link" href="{{ url_for('exchange') }}">See all →</a></div>
+<div class="listing-grid">{% for item in listings %}<div class="listing-card"><div class="listing-emoji">{{ '🥗' if item.kind=='Food' else '📚' if item.category=='Books' else '♻' }}</div><span class="kind-tag">{{ item.kind }}</span><h3>{{ item.title }}</h3><p>{{ item.description }}</p><div class="listing-foot"><span>⌖ {{ item.location }}</span><small>by {{ item.name }}</small></div></div>{% else %}<p class="muted">No listings yet.</p>{% endfor %}</div>
+{% endblock %}

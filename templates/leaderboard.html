@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Leaderboard · EcoSphere{% endblock %}
+{% block content %}<div class="page-intro"><div class="eyebrow">CELEBRATING COMMUNITY ACTION</div><h1>Green leaderboard</h1><p class="muted">Every report and every shared resource moves us forward.</p></div>
+<div class="form-card leaderboard-card"><div class="leader-top"><span>RANK</span><span>COMMUNITY MEMBER</span><span>GREEN POINTS</span></div>{% for u in users %}<div class="leader-row"><span class="rank">{{ loop.index }}</span><span class="leader-name"><span class="avatar">{{ u.name[0] }}</span><b>{{ u.name }}</b>{% if loop.first %}<span class="badge-green">Top contributor</span>{% endif %}</span><strong>✦ {{ u.points }}</strong></div>{% endfor %}</div>
+<div class="notice">✦ <span>Points in this prototype reward participation: 10 points for submitting a report, 15 for sharing an item that gets claimed, and 5 for claiming an item.</span></div>{% endblock %}

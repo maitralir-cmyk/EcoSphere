@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Report resources · EcoSphere{% endblock %}
+{% block content %}<div class="page-intro"><div class="eyebrow">HELP US TRACK RESOURCES</div><h1>Report a resource</h1><p class="muted">Tell the community what needs to be collected or responsibly processed.</p></div>
+<div class="form-card"><form method="post" class="form-stack">
+<div class="form-grid"><label>Resource category<select name="category" required><option value="">Select category</option><option>Plastic</option><option>Paper</option><option>Metal</option><option>Glass</option><option>Electronic waste</option><option>Organic waste</option><option>Food</option><option>Other</option></select></label><label>Approximate quantity<div class="inline-input"><input type="number" min="0.1" step="0.1" name="quantity" placeholder="e.g. 2.5" required><select name="unit"><option>kg</option><option>items</option><option>bags</option><option>litres</option></select></div></label></div>
+<label>Collection location<input name="location" placeholder="e.g. Hostel Block A, Room 204" required></label>
+<label>Additional details<textarea name="notes" rows="4" placeholder="Describe the material, condition or access instructions..."></textarea></label>
+<div class="notice">✦ <span>You'll receive <b>10 Green Points</b> for submitting a complete report.</span></div><div class="form-actions"><a class="btn secondary" href="{{ url_for('dashboard') }}">Cancel</a><button class="btn primary">Submit report →</button></div>
+</form></div>{% endblock %}

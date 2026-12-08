@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Welcome · EcoSphere{% endblock %}
+{% block content %}
+<div class="login-layout">
+ <div class="login-visual"><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><div class="earth">🌍</div><div class="visual-copy"><span class="eyebrow light">A BETTER WAY TO LIVE</span><h1>Make resources<br>go further.</h1><p>One connected community. Less waste. More impact.</p><div class="mini-impact"><span>♻ Circular living</span><span>✦ Community powered</span></div></div></div>
+ <div class="login-panel"><div class="brand dark"><span class="brand-mark">✳</span><span>eco<span class="brand-light">sphere</span></span></div><div class="eyebrow">WELCOME TO YOUR ECOSYSTEM</div><h2>Good things grow<br>when we connect.</h2><p class="muted">Sign in to make a difference in your community.</p>
+ <form method="post" class="form-stack"><label>Email address<input type="email" name="email" placeholder="you@example.com" required value="maitrali@demo.com"></label><label>Password<input type="password" name="password" placeholder="Enter password" required value="demo123"></label><button class="btn primary full">Sign in <span>→</span></button></form>
+ <div class="demo-box"><b>Demo accounts</b><p>Member: maitrali@demo.com / demo123</p><p>Admin: admin@ecosphere.com / admin123</p></div>
+ </div>
+</div>
+{% endblock %}
